@@ -30,13 +30,13 @@ subprojects {
     }
 
 
-    task copyJarToBin(type: Copy) {
+    tasks.register('copyJarToBin', Copy) {
         from jar.outputs
         into new File(project(':Editor').projectDir, "/plugins/inactive")
     }
 
 
-    task buildAndMove()
+    tasks.register('buildAndMove')
     buildAndMove.dependsOn(compileJava, serviceLoaderBuild, jar, copyJarToBin)
 
     serviceLoaderBuild.mustRunAfter(compileJava)
